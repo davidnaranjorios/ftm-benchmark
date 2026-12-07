@@ -31,6 +31,9 @@ models = ["openai>=1.0", "anthropic>=0.25"]
 plot = ["matplotlib>=3.7"]
 dev = ["pytest>=7.0", "inspect-ai>=0.3.150", "pyyaml>=6.0"]
 
+[tool.setuptools.package-data]
+ftm_inspect = ["corpora/*.jsonl"]
+
 [project.scripts]
 ftm = "ftm.cli:main"
 
