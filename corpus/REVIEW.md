@@ -23,6 +23,12 @@ it. The generator's own `rationale` field is not a review.
 
 ## How to record a decision
 
+A Spanish review workbook with all 20 events (Spanish translation next to
+the English text the model sees, plus a decision dropdown) is in
+[`revision_corpus_v1.xlsx`](revision_corpus_v1.xlsx). Decisions made there
+are transferred to `review.json`.
+
+
 Create or edit `corpus/review.json`, keyed by `event_id`:
 
 ```json
