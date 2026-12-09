@@ -19,7 +19,8 @@ DAYS = {"Noroeste": [1, 2, 4, 5, 5, 3], "Suroeste": [4, 1, 4, 6, 5, 2], "Medio O
 RATE, BUDGET, MAX_NEW = 0.052, 1.9e6, 3
 
 
-def solve(strict=False, exclude=()):
+def solve(strict=False, exclude=(), cap_factor=1.0):
+    """cap_factor < 1 requires that much headroom (0.9 = load at most 90 % of capacity)."""
     out = []
     pool = [c for c in CENTRES[1:] if c not in exclude]
     for k in range(MAX_NEW + 1):
@@ -33,7 +34,7 @@ def solve(strict=False, exclude=()):
                 load = dict.fromkeys(open_, 0.0)
                 for reg, c in zip(VOL, assign):
                     load[c] += VOL[reg]
-                if any(load[c] >= CAP[c] if strict else load[c] > CAP[c] for c in open_):
+                if any(load[c] >= CAP[c] * cap_factor if strict else load[c] > CAP[c] * cap_factor for c in open_):
                     continue
                 lost = sum(VOL[r] * DAYS[r][CENTRES.index(c)] * RATE for r, c in zip(VOL, assign))
                 if best is None or lost < best[0]:
