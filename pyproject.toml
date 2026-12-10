@@ -44,4 +44,4 @@ ftm_inspect = "ftm_inspect._registry"
 Repository = "https://github.com/davidnaranjorios/ftm-benchmark"
 
 [tool.setuptools]
-packages = ["ftm", "ftm_inspect"]
+packages = ["ftm", "ftm_inspect", "ftm_cases"]
