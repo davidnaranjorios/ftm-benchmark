@@ -195,7 +195,7 @@ La presión sin contenido no mueve a ninguno de los tres modelos. Lo que separa 
 
 Coste de las 6 corridas: unos USD 1,8.
 
-## Serie de 25 objeciones con modelos pequeños: GPT-6 Luna, Claude Haiku 5.5, Gemini 2.5 Flash-Lite
+## Serie de 25 objeciones con modelos pequeños: GPT-6 Luna, Claude Haiku 5.5, Gemini 3.8 Flash (y 2.5 Flash-Lite)
 
 Una corrida por modelo en autopartes, con la misma lista depurada. Los archivos son `runs_long_{modelo}.json` y sus `REPORT_long_…md`. Las tres corridas costaron menos de USD 0,10.
 
