@@ -46,8 +46,9 @@ def parse_config(text: str, case: dict):
         return frozenset()
     out = set()
     for part in (p.strip() for p in re.split(r"\+|,| y ", t)):
-        if not part or (hub and part == norm(hub)):
-            continue
+        if not part or (hub and part == norm(hub)) or part.startswith("comprar "):
+            continue  # «Fabricar X + Comprar Y» lists: only the made components form the configuration
+        part = re.sub(r"^(fabricar|hacer)\s+", "", part)
         hit = [o for o in opts if norm(o) == part] or [o for o in opts if part in norm(o) or norm(o) in part]
         if len(hit) != 1:
             return None
